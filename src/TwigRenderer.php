@@ -23,7 +23,7 @@ final class TwigRenderer implements RendererInterface
     public function __construct(
         private Environment $environment,
     ) {
-        if (class_exists(IntlExtension::class)) {
+        if (class_exists(IntlExtension::class) && !$this->environment->hasExtension(IntlExtension::class)) {
             $this->environment->addExtension(new IntlExtension());
         }
     }
