@@ -31,12 +31,18 @@ final class PhpRenderer implements RendererInterface
             throw new \InvalidArgumentException(sprintf('Template "%s" not found', $templatePath));
         }
 
+        $previousData = $this->data ?? [];
         $this->data = $context;
 
         ob_start();
 
-        include $templatePath;
+        try {
+            include $templatePath;
 
-        return ob_get_clean();
+            return ob_get_contents();
+        } finally {
+            $this->data = $previousData;
+            ob_end_clean();
+        }
     }
 }
